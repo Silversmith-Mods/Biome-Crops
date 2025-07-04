@@ -1,11 +1,12 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "com.ordana.template_mod.mixins.fabric",
+  "package": "com.ordana.biome_crops.mixins",
   "compatibilityLevel": "JAVA_21",
   "client": [
   ],
   "mixins": [
+    "CropBlockMixin"
   ],
   "injectors": {
     "defaultRequire": 1

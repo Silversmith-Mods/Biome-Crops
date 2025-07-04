@@ -61,7 +61,7 @@ subprojects {
 
     if (env.MODRINTH_TOKEN) {
         modrinth {
-            projectId = "template_mod"
+            projectId = "biome_crops"
             uploadFile = tasks.remapJar
             gameVersions = versions
             if (modLoader == "forge") {

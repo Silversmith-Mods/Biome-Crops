@@ -16,12 +16,12 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.ordana.template_mod.fabric.TemplateModFabric"
+      "com.ordana.biome_crops.fabric.BiomeCropsFabric"
     ]
   },
   "mixins": [
-    "template_mod.mixins.json",
-    "template_mod-common.mixins.json"
+    "biome_crops.mixins.json",
+    "biome_crops-common.mixins.json"
   ],
   "depends": {
     "fabric-api": "*",

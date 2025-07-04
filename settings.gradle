@@ -11,5 +11,5 @@ include("common")
 include("fabric")
 include("neoforge")
 
-rootProject.name = "template_mod-multiloader"
+rootProject.name = "biome_crops-multiloader"
 

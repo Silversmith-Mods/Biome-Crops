@@ -15,6 +15,12 @@ credits = "${mod_credits}"
 description = '''${mod_description}'''
 modUrl = "${mod_homepage}"
 
+
+[[mixins]]
+config = "${mod_id}.mixins.json"
+[[mixins]]
+config = "${mod_id}-common.mixins.json"
+
 [[dependencies.${mod_id}]]
 modId = "neoforge"
 type = "required"
