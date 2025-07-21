@@ -12,9 +12,6 @@ dependencies {
     // Do NOT use other classes from fabric loader
     modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
 
-    modImplementation("curse.maven:selene-499980:6695556")
-    modImplementation "dev.emi:emi-xplat-intermediary:${rootProject.emi_version}:api"
-
 }
 
 publishing {

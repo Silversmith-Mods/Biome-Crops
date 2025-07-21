@@ -6,7 +6,8 @@
   "client": [
   ],
   "mixins": [
-    "CropBlockMixin"
+    "BonemealMixin",
+    "RandomTickMixin"
   ],
   "injectors": {
     "defaultRequire": 1

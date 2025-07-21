@@ -94,9 +94,6 @@ dependencies {
     common(project(path: ":common", configuration: "namedElements")) { transitive false }
     shadowCommon(project(path: ":common", configuration: "transformProductionNeoForge")) { transitive = false }
 
-    modImplementation("curse.maven:selene-499980:6695554")
-    modLocalRuntime "dev.emi:emi-neoforge:${rootProject.emi_version}"
-
     implementation 'org.jetbrains:annotations:22.0.0'
 
 }

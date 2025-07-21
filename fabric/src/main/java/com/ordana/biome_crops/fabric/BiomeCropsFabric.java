@@ -1,7 +1,7 @@
 package com.ordana.biome_crops.fabric;
 
-import net.fabricmc.api.ModInitializer;
 import com.ordana.biome_crops.BiomeCrops;
+import net.fabricmc.api.ModInitializer;
 
 
 public class BiomeCropsFabric implements ModInitializer {
