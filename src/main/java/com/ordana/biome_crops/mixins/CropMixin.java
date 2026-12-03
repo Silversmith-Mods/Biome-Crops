@@ -15,10 +15,12 @@ public class CropMixin {
 
     @ModifyReturnValue(method = "canSurvive", at = @At(value = "RETURN"))
     private boolean placeIntercept(boolean original, BlockState state, LevelReader level, BlockPos pos) {
-        var biome = level.getBiome(pos);
-        var randomTickTag = BiomeCrops.getTag("random_tick_limited/").get(state.getBlock());
-        var bonemealTag = BiomeCrops.getTag("bonemeal_limited/").get(state.getBlock());
-        if ((randomTickTag != null && !biome.is(randomTickTag)) && (bonemealTag != null && !biome.is(bonemealTag))) return false;
+        if (BiomeCrops.CONFIG.preventPlacingInvalidCrops) {
+            var biome = level.getBiome(pos);
+            var randomTickTag = BiomeCrops.getTag("random_tick_limited/").get(state.getBlock());
+            var bonemealTag = BiomeCrops.getTag("bonemeal_limited/").get(state.getBlock());
+            if ((randomTickTag != null && !biome.is(randomTickTag)) && (bonemealTag != null && !biome.is(bonemealTag))) return false;
+        }
         return original;
     }
 

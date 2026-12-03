@@ -229,6 +229,5 @@ publishMods {
         requires("fabric-api")
         requires("asphodel-api")
         optional("modmenu")
-        optional("rrv")
     }
 }

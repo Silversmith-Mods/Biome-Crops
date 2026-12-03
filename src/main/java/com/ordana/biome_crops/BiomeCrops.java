@@ -1,6 +1,8 @@
 package com.ordana.biome_crops;
 
+import cc.cassian.asphodel.Platform;
 import com.mojang.datafixers.util.Pair;
+import com.ordana.biome_crops.config.ModConfig;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -17,6 +19,7 @@ import java.util.stream.Collectors;
 public class BiomeCrops {
 
     public static final String MOD_ID = "biome_crops";
+    public static ModConfig CONFIG = ModConfig.createToml(Platform.INSTANCE.configPath(), "", MOD_ID, ModConfig.class);
 
     public static Identifier res(String name) {
         return Identifier.fromNamespaceAndPath(MOD_ID, name);

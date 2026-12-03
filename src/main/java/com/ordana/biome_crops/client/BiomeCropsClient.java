@@ -16,14 +16,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.biome.Biome;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
+import static com.ordana.biome_crops.BiomeCrops.CONFIG;
 import static com.ordana.biome_crops.BiomeCrops.MOD_ID;
 
 public class BiomeCropsClient implements ClientRegisterEvent {
 	public static ClientEventDispatcher EVENTS = new ClientEventDispatcher(MOD_ID);
-	public static ModConfig CONFIG = ModConfig.createToml(Platform.INSTANCE.configPath(), "", MOD_ID, ModConfig.class);
 	private static final HashMap<Identifier, HashMap<Holder<Biome>, GrowsIn>> BIOME_CROPS = new HashMap<>();
 
 	@Override
@@ -36,8 +37,10 @@ public class BiomeCropsClient implements ClientRegisterEvent {
 
 	@SuppressWarnings("unchecked")
 	private static void addInfo(Consumer<MutableComponent> wrappedLines, Consumer<MutableComponent> lines, ItemStack stack) {
-		var level = Minecraft.getInstance().level;
-		if (level != null && stack.getItem() instanceof BlockItem blockItem) {
+		Minecraft mc = Minecraft.getInstance();
+		var level = mc.level;
+		var player = mc.player;
+		if (level != null && player != null && stack.getItem() instanceof BlockItem blockItem) {
 			var block = blockItem.getBlock();
 			HashMap<Holder<Biome>, GrowsIn> map = BIOME_CROPS.get(block.asphodel$identifier());
 			if (map == null) {
@@ -74,9 +77,13 @@ public class BiomeCropsClient implements ClientRegisterEvent {
 				}
 			} else {
 				Holder<Biome>[] values = map.keySet().toArray(Holder[]::new);
-				wrappedLines.accept(Component.translatable("tooltip.biome_crops.grows_in_too_many_biomes", map.size(), translate(values[0]), translate(values[1]), translate(values[2]), translate(values[3]), translate(values[4])));
+				var biomeIn = level.getBiome(player.getOnPos());
+				if (List.of(values).contains(biomeIn)) {
+					wrappedLines.accept(Component.translatable("tooltip.biome_crops.grows_in_too_many_biomes", map.size(), translate(biomeIn), translate(values[0]), translate(values[1]), translate(values[2]), translate(values[3])));
+				} else {
+					wrappedLines.accept(Component.translatable("tooltip.biome_crops.grows_in_too_many_biomes", map.size(), translate(values[0]), translate(values[1]), translate(values[2]), translate(values[3]), translate(values[4])));
+				}
 			}
-
 		}
 	}
 
