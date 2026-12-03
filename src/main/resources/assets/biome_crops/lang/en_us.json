@@ -1,0 +1,6 @@
+{
+  "tooltip.biome_crops.grow_in": "Can grow in: ",
+  "tooltip.biome_crops.grows_in_too_many_biomes": "Grows in %s biomes, including %s, %s, %s, %s, and %s.",
+  "tooltip.biome_crops.bone_meal": " (Bone Meal)",
+  "tooltip.biome_crops.random_ticks": " (Naturally)"
+}

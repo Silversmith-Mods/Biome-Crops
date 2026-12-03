@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.ordana.biome_crops.mixins",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "MinecraftMixin"
+  ],
+  "mixins": [
+    "BonemealMixin",
+    "CropMixin",
+    "RandomTickMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
