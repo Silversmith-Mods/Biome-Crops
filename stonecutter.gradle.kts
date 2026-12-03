@@ -16,7 +16,6 @@ stonecutter parameters {
 
 stonecutter tasks {
     order("publishModrinth")
-    order("publishCurseforge")
 }
 
 for (version in stonecutter.versions.map { it.version }.distinct()) tasks.register("publish$version") {

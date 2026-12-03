@@ -156,9 +156,7 @@ neoForge {
 
 dependencies {
     implementation("cc.cassian.asphodel:asphodel-api-neoforge:${property("deps.asphodel_api")}+${property("deps.minecraft")}")
-    jarJar("cc.cassian.asphodel:asphodel-api-neoforge:${property("deps.asphodel_api")}+${property("deps.minecraft")}")
     interfaceInjectionData("cc.cassian.asphodel:asphodel-api-neoforge:${property("deps.asphodel_api")}+${property("deps.minecraft")}")
-    implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
     implementation("cc.cassian.rrv:reliable-recipe-viewer-neoforge:${property("deps.rrv")}+${property("deps.minecraft")}")
 }
 
@@ -214,14 +212,5 @@ publishMods {
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
         requires("asphodel-api")
-        optional("rrv")
-        optional("mcqoy")
-    }
-
-    curseforge {
-        projectId = property("publish.curseforge") as String
-        accessToken = env.CURSEFORGE_API_KEY.orNull()
-        minecraftVersions.add(stonecutter.current.version)
-        minecraftVersions.addAll(additionalVersions)
     }
 }
